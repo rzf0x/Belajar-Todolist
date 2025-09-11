@@ -50,6 +50,9 @@
                         <input id="fullname" name="fullname" type="text" required
                             class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
                             placeholder="Masukkan nama lengkap">
+                        @error('fullname')
+                            <p class="text-red-500 text-sm">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700">
@@ -58,6 +61,9 @@
                         <input id="email" name="email" type="email" autocomplete="email" required
                             class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
                             placeholder="Masukkan email">
+                        @error('email')
+                            <p class="text-red-500 text-sm">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div>
                         <label for="password" class="block text-sm font-medium text-gray-700">
@@ -79,6 +85,9 @@
                                 </svg>
                             </button>
                         </div>
+                        @error('password')
+                            <p class="text-red-500 text-sm">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div>
                         <label for="confirm-password" class="block text-sm font-medium text-gray-700">

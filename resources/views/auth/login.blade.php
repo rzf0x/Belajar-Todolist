@@ -41,16 +41,9 @@
                     </a>
                 </p>
             </div>
-            <form class="mt-8 space-y-6" action="#" method="POST">
+            <form class="mt-8 space-y-6" action="{{ route('auth.login.action') }}" method="POST">
+                @csrf
                 <div class="space-y-4">
-                    <div>
-                        <label for="fullname" class="block text-sm font-medium text-gray-700">
-                            Nama Lengkap
-                        </label>
-                        <input id="fullname" name="fullname" type="text" required
-                            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
-                            placeholder="Masukkan nama lengkap">
-                    </div>
                     <div>
                         <label for="email" class="block text-sm font-medium text-gray-700">
                             Email
@@ -109,6 +102,8 @@
                 </div>
             </form>
         </div>
+
+
     </div>
 
     <script>
@@ -131,25 +126,25 @@
         }
 
         // Form validation
-        document.querySelector('form').addEventListener('submit', function(e) {
-            e.preventDefault();
+        // document.querySelector('form').addEventListener('submit', function(e) {
+        //     e.preventDefault();
 
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirm-password').value;
+        //     const password = document.getElementById('password').value;
+        //     const confirmPassword = document.getElementById('confirm-password').value;
 
-            if (password !== confirmPassword) {
-                alert('Password dan konfirmasi password tidak sama!');
-                return;
-            }
+        //     if (password !== confirmPassword) {
+        //         alert('Password dan konfirmasi password tidak sama!');
+        //         return;
+        //     }
 
-            if (password.length < 6) {
-                alert('Password minimal 6 karakter!');
-                return;
-            }
+        //     if (password.length < 6) {
+        //         alert('Password minimal 6 karakter!');
+        //         return;
+        //     }
 
-            // Redirect to dashboard after successful registration
-            window.location.href = 'dashboard.html';
-        });
+        //     // Redirect to dashboard after successful registration
+        //     window.location.href = 'dashboard.html';
+        // });
     </script>
 </body>
 
